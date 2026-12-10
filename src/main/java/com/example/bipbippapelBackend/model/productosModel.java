@@ -12,7 +12,7 @@ public class productosModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)//Auto increment en SQL
     private Long id_producto;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name ="id_categoria")
     private categoriaModel categoria;
 
@@ -33,7 +33,7 @@ public class productosModel {
     @Column(nullable = false,length = 50)
     private String color_personalizado;
     @Column(nullable = false,precision = 12,scale=2)
-    private Double costo_personalizacion;
+    private BigDecimal costo_personalizacion;
 
 
     //Constructor JPAHibernate
@@ -42,7 +42,7 @@ public class productosModel {
     }
 
     //Constructor de clase productos
-    public productosModel(Long id_producto, categoriaModel categoria, String nombre_producto, String descripcion_producto, BigDecimal precio, int stock, String imagen, String texto_personalizado, String diseno_personalizado, String color_personalizado, Double costo_personalizacion) {
+    public productosModel(Long id_producto, categoriaModel categoria, String nombre_producto, String descripcion_producto, BigDecimal precio, int stock, String imagen, String texto_personalizado, String diseno_personalizado, String color_personalizado, BigDecimal costo_personalizacion) {
         this.id_producto = id_producto;
         this.categoria = categoria;
         this.nombre_producto = nombre_producto;
@@ -138,11 +138,11 @@ public class productosModel {
         this.color_personalizado = color_personalizado;
     }
 
-    public Double getCosto_personalizacion() {
+    public BigDecimal getCosto_personalizacion() {
         return costo_personalizacion;
     }
 
-    public void setCosto_personalizacion(Double costo_personalizacion) {
+    public void setCosto_personalizacion(BigDecimal costo_personalizacion) {
         this.costo_personalizacion = costo_personalizacion;
     }
 }
