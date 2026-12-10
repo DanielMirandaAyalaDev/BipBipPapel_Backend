@@ -9,9 +9,9 @@ public class categoriaModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) //Autoincrement SQL
     private Long id_categoria;
-    @Column(nullable = false)
+    @Column(nullable = false,name="nombre_categoria")
     private String nombre_categoria;
-    @Column(nullable = false)
+    @Column(nullable = false,name="descripcion_categoria")
     private String descripcion_categoria;
 
     //Contructor JPAHibernate
