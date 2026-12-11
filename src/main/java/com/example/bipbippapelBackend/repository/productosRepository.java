@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface productosRepository extends JpaRepository<productosModel, Long> {
-List<productosModel> findByNameContainingIgnoreCase(String nombre_producto);
+List<productosModel> findByNombreProductoContainingIgnoreCase(String nombreProducto);
 }
