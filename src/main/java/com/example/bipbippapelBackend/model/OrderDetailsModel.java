@@ -14,7 +14,7 @@ public class OrderDetailsModel {
 
     @ManyToOne
     @JoinColumn(name="id_producto", nullable=false)
-    private productosModel producto;
+    private ProductosModel producto;
 
     @ManyToOne
     @JoinColumn(name="id_pedido", nullable=false)
@@ -32,7 +32,7 @@ public class OrderDetailsModel {
 
     //Constructor
 
-    public OrderDetailsModel(Long id_detalle_pedido, productosModel producto, OrdersModel orders, int cantidad, BigDecimal precio_unitario) {
+    public OrderDetailsModel(Long id_detalle_pedido, ProductosModel producto, OrdersModel orders, int cantidad, BigDecimal precio_unitario) {
         this.id_detalle_pedido = id_detalle_pedido;
         this.producto = producto;
         this.orders = orders;
@@ -51,11 +51,11 @@ public class OrderDetailsModel {
         this.id_detalle_pedido = id_detalle_pedido;
     }
 
-    public productosModel getProducto() {
+    public ProductosModel getProducto() {
         return producto;
     }
 
-    public void setProducto(productosModel producto) {
+    public void setProducto(ProductosModel producto) {
         this.producto = producto;
     }
 

@@ -1,11 +1,11 @@
 package com.example.bipbippapelBackend.service;
 
-import com.example.bipbippapelBackend.repository.categoriaRepository;
+import com.example.bipbippapelBackend.repository.CategoriaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class categoriaService {
+public class CategoriaService {
 
-   private categoriaRepository repository;
+   private CategoriaRepository repository;
 
 }

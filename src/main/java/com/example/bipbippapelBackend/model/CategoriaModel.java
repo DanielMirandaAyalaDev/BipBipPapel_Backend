@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name ="categoria")
-public class categoriaModel {
+public class CategoriaModel {
     //Id por categoria creacion de atributos
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) //Autoincrement SQL
@@ -15,11 +15,11 @@ public class categoriaModel {
     private String descripcion_categoria;
 
     //Contructor JPAHibernate
-    public categoriaModel (){
+    public CategoriaModel (){
     }
 
     //Constructor de la clase
-    public categoriaModel(Long id_categoria, String nombreCategoria, String descripcion_categoria) {
+    public CategoriaModel(Long id_categoria, String nombreCategoria, String descripcion_categoria) {
         this.id_categoria = id_categoria;
         this.nombreCategoria = nombreCategoria;
         this.descripcion_categoria = descripcion_categoria;

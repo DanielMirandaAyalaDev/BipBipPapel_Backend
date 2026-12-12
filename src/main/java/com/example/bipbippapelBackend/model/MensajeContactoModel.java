@@ -16,7 +16,7 @@ import java.util.Date;
 
 @Entity
 @Table(name = "mensajes_contacto")
-public class mensajeContactoModel {
+public class MensajeContactoModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false, name = "id_mensaje")
@@ -26,7 +26,7 @@ public class mensajeContactoModel {
 
     @ManyToOne
     @JoinColumn(nullable = false,name = "id_usuario")
-    private usuarioModel usuario;
+    private UsuarioModel usuario;
 
     @Column(nullable = false, name = "asunto")
     private String asunto;
@@ -38,12 +38,12 @@ public class mensajeContactoModel {
     private Date fecha_mensaje;
 
     //Constructor de Hibernate
-    public mensajeContactoModel() {
+    public MensajeContactoModel() {
     }
 
     //constructor de clase
 
-    public mensajeContactoModel(Long id_mensaje, usuarioModel usuario, String asunto, String mensaje, Date fecha_mensaje) {
+    public MensajeContactoModel(Long id_mensaje, UsuarioModel usuario, String asunto, String mensaje, Date fecha_mensaje) {
         this.id_mensaje = id_mensaje;
         this.usuario = usuario;
         this.asunto = asunto;
@@ -63,11 +63,11 @@ public class mensajeContactoModel {
     }
 
 
-    public usuarioModel getUsuario() {
+    public UsuarioModel getUsuario() {
         return usuario;
     }
 
-    public void setUsuario(usuarioModel usuario) {
+    public void setUsuario(UsuarioModel usuario) {
         this.usuario = usuario;
     }
 
