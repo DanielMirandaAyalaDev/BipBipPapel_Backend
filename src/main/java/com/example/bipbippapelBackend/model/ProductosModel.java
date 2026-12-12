@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 //declaramos la clse como una entity y el nombre en la base de datos
 @Entity
 @Table(name="productos")
-public class productosModel {
+public class ProductosModel {
     //Atributos
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)//Auto increment en SQL
@@ -14,7 +14,7 @@ public class productosModel {
 
     @ManyToOne
     @JoinColumn(name ="id_categoria")
-    private categoriaModel categoria;
+    private CategoriaModel categoria;
 
     @Column(nullable = false,length = 50)
     private String nombreProducto;
@@ -37,12 +37,12 @@ public class productosModel {
 
 
     //Constructor JPAHibernate
-    public productosModel(){
+    public ProductosModel(){
 
     }
 
     //Constructor de clase productos
-    public productosModel(Long id_producto, categoriaModel categoria, String nombreProducto, String descripcion_producto, BigDecimal precio, int stock, String imagen, String texto_personalizado, String diseno_personalizado, String color_personalizado, BigDecimal costo_personalizacion) {
+    public ProductosModel(Long id_producto, CategoriaModel categoria, String nombreProducto, String descripcion_producto, BigDecimal precio, int stock, String imagen, String texto_personalizado, String diseno_personalizado, String color_personalizado, BigDecimal costo_personalizacion) {
         this.id_producto = id_producto;
         this.categoria = categoria;
         this.nombreProducto = nombreProducto;
@@ -66,11 +66,11 @@ public class productosModel {
         this.id_producto = id_producto;
     }
 
-    public categoriaModel getCategoria() {
+    public CategoriaModel getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(categoriaModel categoria) {
+    public void setCategoria(CategoriaModel categoria) {
         this.categoria = categoria;
     }
 

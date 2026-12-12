@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name="pedido")
-public class OrdersModel {
+public class PedidosModel {
     //Atributos
     @Id //Llave primaria
     @GeneratedValue(strategy = GenerationType.IDENTITY) //auto incremento
@@ -14,7 +14,7 @@ public class OrdersModel {
 
     @ManyToOne
     @JoinColumn(name="id_usuario", nullable=false)
-    private usuarioModel usuario;
+    private UsuarioModel usuario;
 
     //tal vez faltan anotaciones para validaciones con numeros negativos
     
@@ -36,12 +36,12 @@ public class OrdersModel {
     }
 
     //Constructor vacío que JPA requiere
-    public OrdersModel() {
+    public PedidosModel() {
     }
 
     //Constructor
 
-    public OrdersModel(Long id_pedido, usuarioModel usuario, String metodo_pago, String direccion, BigDecimal total, LocalDate fecha_pedido) {
+    public PedidosModel(Long id_pedido, UsuarioModel usuario, String metodo_pago, String direccion, BigDecimal total, LocalDate fecha_pedido) {
         this.id_pedido = id_pedido;
         this.usuario = usuario;
         this.metodo_pago = metodo_pago;
@@ -62,11 +62,11 @@ public class OrdersModel {
         this.id_pedido = id_pedido;
     }
 
-    public usuarioModel getUsuario() {
+    public UsuarioModel getUsuario() {
         return usuario;
     }
 
-    public void setUsuario(usuarioModel usuario) {
+    public void setUsuario(UsuarioModel usuario) {
         this.usuario = usuario;
     }
 

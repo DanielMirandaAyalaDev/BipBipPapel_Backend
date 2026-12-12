@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 @Entity //Clase persistir mientras JPA la administre
 @Table(name = "detalle_pedido")
-public class OrderDetailsModel {
+public class DetallePedidosModel {
     //Atributos
     @Id //Clave primaria
     @GeneratedValue( strategy = GenerationType.IDENTITY) //MySQL AUTO INCREMENT
@@ -14,11 +14,11 @@ public class OrderDetailsModel {
 
     @ManyToOne
     @JoinColumn(name="id_producto", nullable=false)
-    private productosModel producto;
+    private ProductosModel producto;
 
     @ManyToOne
     @JoinColumn(name="id_pedido", nullable=false)
-    private OrdersModel orders;
+    private PedidosModel orders;
 
     @Column (nullable = false,name="cantidad")
     private int cantidad;
@@ -27,12 +27,12 @@ public class OrderDetailsModel {
     private BigDecimal precio_unitario;
 
     //Constructor vacío que JPA requiere
-    public OrderDetailsModel() {
+    public DetallePedidosModel() {
     }
 
     //Constructor
 
-    public OrderDetailsModel(Long id_detalle_pedido, productosModel producto, OrdersModel orders, int cantidad, BigDecimal precio_unitario) {
+    public DetallePedidosModel(Long id_detalle_pedido, ProductosModel producto, PedidosModel orders, int cantidad, BigDecimal precio_unitario) {
         this.id_detalle_pedido = id_detalle_pedido;
         this.producto = producto;
         this.orders = orders;
@@ -51,19 +51,19 @@ public class OrderDetailsModel {
         this.id_detalle_pedido = id_detalle_pedido;
     }
 
-    public productosModel getProducto() {
+    public ProductosModel getProducto() {
         return producto;
     }
 
-    public void setProducto(productosModel producto) {
+    public void setProducto(ProductosModel producto) {
         this.producto = producto;
     }
 
-    public OrdersModel getOrders() {
+    public PedidosModel getOrders() {
         return orders;
     }
 
-    public void setOrders(OrdersModel orders) {
+    public void setOrders(PedidosModel orders) {
         this.orders = orders;
     }
 

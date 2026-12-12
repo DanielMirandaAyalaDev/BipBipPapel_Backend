@@ -4,25 +4,27 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name ="categoria")
-public class categoriaModel {
+public class CategoriaModel {
     //Id por categoria creacion de atributos
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) //Autoincrement SQL
     private Long id_categoria;
-    @Column(nullable = false,name="nombre_categoria")
+    @Column(nullable = false,length =50,name="nombre_categoria")
     private String nombreCategoria;
-    @Column(nullable = false,name="descripcion_categoria")
-    private String descripcion_categoria;
+    @Column(nullable = false,length = 150, name="descripcion_categoria")
+    private String descripcionCategoria;
 
     //Contructor JPAHibernate
-    public categoriaModel (){
+    public CategoriaModel(){
     }
 
     //Constructor de la clase
-    public categoriaModel(Long id_categoria, String nombreCategoria, String descripcion_categoria) {
+
+
+    public CategoriaModel(Long id_categoria, String nombreCategoria, String descripcionCategoria) {
         this.id_categoria = id_categoria;
         this.nombreCategoria = nombreCategoria;
-        this.descripcion_categoria = descripcion_categoria;
+        this.descripcionCategoria = descripcionCategoria;
     }
 
     //Getters y setters de categoria
@@ -42,11 +44,11 @@ public class categoriaModel {
         this.nombreCategoria = nombreCategoria;
     }
 
-    public String getDescripcion_categoria() {
-        return descripcion_categoria;
+    public String getDescripcionCategoria() {
+        return descripcionCategoria;
     }
 
-    public void setDescripcion_categoria(String descripcion_categoria) {
-        this.descripcion_categoria = descripcion_categoria;
+    public void setDescripcionCategoria(String descripcionCategoria) {
+        this.descripcionCategoria = descripcionCategoria;
     }
 }

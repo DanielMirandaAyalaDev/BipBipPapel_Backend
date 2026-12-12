@@ -1,7 +1,6 @@
 package com.example.bipbippapelBackend.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,7 +10,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "usuarios")
-public class usuarioModel {
+public class UsuarioModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_usuario")
@@ -34,11 +33,11 @@ public class usuarioModel {
     private String telefono_usuario;
 
     //constructor Hibernate
-    public usuarioModel() {
+    public UsuarioModel() {
     }
 
     //contructor clase
-    public usuarioModel(Long id_usuario, String nombre_completo_usuario, String rol_usuario, String correo_usuario, String contrasenia, String telefono_usuario) {
+    public UsuarioModel(Long id_usuario, String nombre_completo_usuario, String rol_usuario, String correo_usuario, String contrasenia, String telefono_usuario) {
         this.id_usuario = id_usuario;
         this.nombre_completo_usuario = nombre_completo_usuario;
         this.rol_usuario = rol_usuario;
