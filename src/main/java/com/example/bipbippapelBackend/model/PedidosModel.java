@@ -8,31 +8,32 @@ import java.time.LocalDate;
 @Table(name="pedido")
 public class PedidosModel {
     //Atributos
+
     @Id //Llave primaria
     @GeneratedValue(strategy = GenerationType.IDENTITY) //auto incremento
-    private Long id_pedido;
+    private Long idPedido;
 
     @ManyToOne
-    @JoinColumn(name="id_usuario", nullable=false)
-    private UsuarioModel usuario;
+    @JoinColumn(name="idUsuario", nullable=false)
+    private UsuarioModel idUsuario;
 
-    //tal vez faltan anotaciones para validaciones con numeros negativos
-    
-    @Column(nullable = false, length = 45,name="metodo_pago")
-    private String metodo_pago;
+    @Column(nullable = false, length = 45,name="metodoPago")
+    private String metodoPago;
 
     @Column(nullable = false, length = 150,name="direccion")
     private String direccion;
 
-    @Column(nullable = false, precision = 12, scale = 2)
+    @Column(nullable = false, precision = 12, scale = 2,name="total")
     private BigDecimal total;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDate fecha_pedido;
+    @Column(name = "fechaPedido", nullable = false, updatable = false)
+    private LocalDate fechaPedido;
 
-    @PrePersist
+    @PrePersist  //runs a method right before a new entity is saved to the database for the first time.
     protected void onCreate() {
-        this.fecha_pedido = LocalDate.now();
+        //protected access modifier: accessible within the same package and by subclasses
+        //In onCreate(), the activity is initialized.
+        this.fechaPedido = LocalDate.now();
     }
 
     //Constructor vacío que JPA requiere
@@ -41,41 +42,40 @@ public class PedidosModel {
 
     //Constructor
 
-    public PedidosModel(Long id_pedido, UsuarioModel usuario, String metodo_pago, String direccion, BigDecimal total, LocalDate fecha_pedido) {
-        this.id_pedido = id_pedido;
-        this.usuario = usuario;
-        this.metodo_pago = metodo_pago;
+    public PedidosModel(Long idPedido, UsuarioModel idUsuario, String metodoPago, String direccion, BigDecimal total, LocalDate fechaPedido) {
+        this.idPedido = idPedido;
+        this.idUsuario = idUsuario;
+        this.metodoPago = metodoPago;
         this.direccion = direccion;
         this.total = total;
-        this.fecha_pedido = fecha_pedido;
+        this.fechaPedido = fechaPedido;
     }
-
 
     //Getters - Setters
 
 
-    public Long getId_pedido() {
-        return id_pedido;
+    public Long getIdPedido() {
+        return idPedido;
     }
 
-    public void setId_pedido(Long id_pedido) {
-        this.id_pedido = id_pedido;
+    public void setIdPedido(Long idPedido) {
+        this.idPedido = idPedido;
     }
 
-    public UsuarioModel getUsuario() {
-        return usuario;
+    public UsuarioModel getIdUsuario() {
+        return idUsuario;
     }
 
-    public void setUsuario(UsuarioModel usuario) {
-        this.usuario = usuario;
+    public void setIdUsuario(UsuarioModel idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
-    public String getMetodo_pago() {
-        return metodo_pago;
+    public String getMetodoPago() {
+        return metodoPago;
     }
 
-    public void setMetodo_pago(String metodo_pago) {
-        this.metodo_pago = metodo_pago;
+    public void setMetodoPago(String metodoPago) {
+        this.metodoPago = metodoPago;
     }
 
     public String getDireccion() {
@@ -93,8 +93,9 @@ public class PedidosModel {
     public void setTotal(BigDecimal total) {
         this.total = total;
     }
+    //fechaPedido sólo tiene el get, no se modifica
 
-    public LocalDate getFecha_pedido() {
-        return fecha_pedido;
+    public LocalDate getFechaPedido() {
+        return fechaPedido;
     }
 }

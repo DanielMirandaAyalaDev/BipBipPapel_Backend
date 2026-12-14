@@ -5,26 +5,28 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity //Clase persistir mientras JPA la administre
-@Table(name = "detalle_pedido")
+@Table(name = "detallePedido")
 public class DetallePedidosModel {
     //Atributos
     @Id //Clave primaria
     @GeneratedValue( strategy = GenerationType.IDENTITY) //MySQL AUTO INCREMENT
-    private Long id_detalle_pedido;
+    private Long idDetallePedido;
 
     @ManyToOne
-    @JoinColumn(name="id_producto", nullable=false)
-    private ProductosModel producto;
+    @JoinColumn(name="idProducto", nullable=false)
+    private ProductosModel idProducto;
 
     @ManyToOne
-    @JoinColumn(name="id_pedido", nullable=false)
-    private PedidosModel orders;
+    @JoinColumn(name="idPedido", nullable=false)
+    private PedidosModel idPedido;
 
     @Column (nullable = false,name="cantidad")
     private int cantidad;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal precio_unitario;
+    //precision son dígitos totales, scale la cantidad de dígitos a la derecha del punto
+    private BigDecimal precioUnitario;
 
     //Constructor vacío que JPA requiere
     public DetallePedidosModel() {
@@ -32,39 +34,39 @@ public class DetallePedidosModel {
 
     //Constructor
 
-    public DetallePedidosModel(Long id_detalle_pedido, ProductosModel producto, PedidosModel orders, int cantidad, BigDecimal precio_unitario) {
-        this.id_detalle_pedido = id_detalle_pedido;
-        this.producto = producto;
-        this.orders = orders;
-        this.cantidad = cantidad;
-        this.precio_unitario = precio_unitario;
-    }
 
+    public DetallePedidosModel(Long idDetallePedido, ProductosModel idProducto, PedidosModel idPedido, int cantidad, BigDecimal precioUnitario) {
+        this.idDetallePedido = idDetallePedido;
+        this.idProducto = idProducto;
+        this.idPedido = idPedido;
+        this.cantidad = cantidad;
+        this.precioUnitario = precioUnitario;
+    }
 
     //Getters - Setters
 
-    public Long getId_detalle_pedido() {
-        return id_detalle_pedido;
+   public Long getIdDetallePedido() {
+        return idDetallePedido;
     }
 
-    public void setId_detalle_pedido(Long id_detalle_pedido) {
-        this.id_detalle_pedido = id_detalle_pedido;
+    public void setIdDetallePedido(Long idDetallePedido) {
+        this.idDetallePedido = idDetallePedido;
     }
 
-    public ProductosModel getProducto() {
-        return producto;
+    public ProductosModel getIdProducto() {
+        return idProducto;
     }
 
-    public void setProducto(ProductosModel producto) {
-        this.producto = producto;
+    public void setIdProducto(ProductosModel idProducto) {
+        this.idProducto = idProducto;
     }
 
-    public PedidosModel getOrders() {
-        return orders;
+    public PedidosModel getIdPedido() {
+        return idPedido;
     }
 
-    public void setOrders(PedidosModel orders) {
-        this.orders = orders;
+    public void setIdPedido(PedidosModel idPedido) {
+        this.idPedido = idPedido;
     }
 
     public int getCantidad() {
@@ -75,11 +77,11 @@ public class DetallePedidosModel {
         this.cantidad = cantidad;
     }
 
-    public BigDecimal getPrecio_unitario() {
-        return precio_unitario;
+    public BigDecimal getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setPrecio_unitario(BigDecimal precio_unitario) {
-        this.precio_unitario = precio_unitario;
+    public void setPrecioUnitario(BigDecimal precioUnitario) {
+        this.precioUnitario = precioUnitario;
     }
 }
