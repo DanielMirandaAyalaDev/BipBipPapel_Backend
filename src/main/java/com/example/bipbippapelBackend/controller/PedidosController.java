@@ -27,9 +27,9 @@ public class PedidosController {
     }
 
     //GET: Obtenemos por ID
-    @GetMapping("/{id}")
-    public PedidosModel findById(@PathVariable Long idPedido){
-        return service.findById(idPedido);
+    @GetMapping("/{id_pedido}")
+    public PedidosModel findById(@PathVariable Long id_pedido){
+        return service.findById(id_pedido);
     }
 
     //POST: Crear un nuevo producto
@@ -41,15 +41,16 @@ public class PedidosController {
         //automáticamente en un objeto Java (como un DTO o modelo) para usarlo en un controlador.
     }
     //PUT: Actualizar un producto existente
-    public PedidosModel update(@PathVariable Long idPedido, @RequestBody PedidosModel p){
-        return service.update(idPedido,p);
+    @PutMapping("/{id_pedido}")
+    public PedidosModel update(@PathVariable Long id_pedido, @RequestBody PedidosModel p){
+        return service.update(id_pedido,p);
     }
 
     //DELETE: Borrar productos
-    @DeleteMapping("/{id}")
-    public String delete (@PathVariable Long idPedido){
-        boolean borrado = service.delete(idPedido);
-        return borrado ? "Pedido con id: "+idPedido+" se eliminó con éxito" : "No se encontró el pedido on id: " + idPedido;
+    @DeleteMapping("/{id_pedido}")
+    public String delete (@PathVariable Long id_pedido){
+        boolean borrado = service.delete(id_pedido);
+        return borrado ? "Pedido con id: "+id_pedido+" se eliminó con éxito" : "No se encontró el pedido on id: " + id_pedido;
     }
 
     //Get: buscar productos por fecha

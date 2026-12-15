@@ -18,23 +18,22 @@ public class DetallePedidosService {
     private final ProductosRepository productosRepository;
     private final PedidosRepository pedidosRepository;
 
-
+    //CONSTRUCTOR:
+    @Autowired //la anotación que permite inyectar unas dependencias con otras dentro de Spring .
     public DetallePedidosService(DetallePedidosRepository repository, ProductosRepository productosRepository, PedidosRepository pedidosRepository) {
         this.repository = repository;
         this.productosRepository = productosRepository;
         this.pedidosRepository = pedidosRepository;
     }
 
-    //CONSTRUCTOR:
-    @Autowired //la anotación que permite inyectar unas dependencias con otras dentro de Spring .
 
     //Delegamos TODAS las operaciones del Repository
     public List<DetallePedidosModel> findAll(){
         return this.repository.findAll();
     }
 
-    public DetallePedidosModel findById(Long idDetallePedido){
-        return repository.findById(idDetallePedido).orElse(null);
+    public DetallePedidosModel findById(Long id_detalle_pedido){
+        return repository.findById(id_detalle_pedido).orElse(null);
     }
 
     public DetallePedidosModel save(DetallePedidosModel d){
@@ -42,8 +41,8 @@ public class DetallePedidosService {
     }
 
     @Transactional //hace que un método o clase se ejecute dentro de una transacción de base de datos
-    public DetallePedidosModel update(Long idDetallePedido, DetallePedidosModel actualizado){
-        DetallePedidosModel d = findById(idDetallePedido);
+    public DetallePedidosModel update(Long id_detalle_pedido, DetallePedidosModel actualizado){
+        DetallePedidosModel d = findById(id_detalle_pedido);
         if (d==null){
             return null;
         }
@@ -51,18 +50,18 @@ public class DetallePedidosService {
         d.setPrecioUnitario(actualizado.getPrecioUnitario());
 
         //nuevo: actualiza producto y pedido asociados
-        d.setIdProducto(actualizado.getIdProducto());
-        d.setIdPedido(actualizado.getIdPedido());
+        d.setProducto(actualizado.getProducto());
+        d.setPedido(actualizado.getPedido());
 
         return repository.save(d);
     }
 
     @Transactional
-    public boolean delete (Long idDetallePedido){
-        if(!repository.existsById(idDetallePedido)){
+    public boolean delete (Long id_detalle_pedido){
+        if(!repository.existsById(id_detalle_pedido)){
             return false;
         }
-        repository.deleteById(idDetallePedido);
+        repository.deleteById(id_detalle_pedido);
         return true;
     }
 }

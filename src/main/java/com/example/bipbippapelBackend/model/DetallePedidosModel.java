@@ -10,20 +10,22 @@ public class DetallePedidosModel {
     //Atributos
     @Id //Clave primaria
     @GeneratedValue( strategy = GenerationType.IDENTITY) //MySQL AUTO INCREMENT
-    private Long idDetallePedido;
-
-    @ManyToOne
-    @JoinColumn(name="id_producto", nullable=false)
-    private ProductosModel idProducto;
+    private Long id_detalle_pedido;
 
     @ManyToOne
     @JoinColumn(name="id_pedido", nullable=false)
-    private PedidosModel idPedido;
+    private PedidosModel pedido;
+
+    @ManyToOne
+    @JoinColumn(name="id_producto", nullable=false)
+    private ProductosModel producto;
+
+
 
     @Column (nullable = false,name="cantidad")
-    private int cantidad;
+    private Integer cantidad;
 
-    @Column(nullable = false, precision = 12, scale = 2)
+    @Column(nullable = false, precision = 12, scale = 2,name="precio_unitario")
       //precision son dígitos totales, scale la cantidad de dígitos a la derecha del punto
     private BigDecimal precioUnitario;
 
@@ -32,47 +34,45 @@ public class DetallePedidosModel {
     }
 
     //Constructor
-
-
-    public DetallePedidosModel(Long idDetallePedido, ProductosModel idProducto, PedidosModel idPedido, int cantidad, BigDecimal precioUnitario) {
-        this.idDetallePedido = idDetallePedido;
-        this.idProducto = idProducto;
-        this.idPedido = idPedido;
+    public DetallePedidosModel(Long id_detalle_pedido, ProductosModel producto, PedidosModel pedido, Integer cantidad, BigDecimal precioUnitario) {
+        this.id_detalle_pedido = id_detalle_pedido;
+        this.producto = producto;
+        this.pedido = pedido;
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
     }
 
     //Getters - Setters
 
-   public Long getIdDetallePedido() {
-        return idDetallePedido;
+   public Long getId_detalle_pedido() {
+        return id_detalle_pedido;
     }
 
-    public void setIdDetallePedido(Long idDetallePedido) {
-        this.idDetallePedido = idDetallePedido;
+    public void setId_detalle_pedido(Long id_detalle_pedido) {
+        this.id_detalle_pedido = id_detalle_pedido;
     }
 
-    public ProductosModel getIdProducto() {
-        return idProducto;
+    public ProductosModel getProducto() {
+        return producto;
     }
 
-    public void setIdProducto(ProductosModel idProducto) {
-        this.idProducto = idProducto;
+    public void setProducto(ProductosModel producto) {
+        this.producto = producto;
     }
 
-    public PedidosModel getIdPedido() {
-        return idPedido;
+    public PedidosModel getPedido() {
+        return pedido;
     }
 
-    public void setIdPedido(PedidosModel idPedido) {
-        this.idPedido = idPedido;
+    public void setPedido(PedidosModel pedido) {
+        this.pedido = pedido;
     }
 
-    public int getCantidad() {
+    public Integer getCantidad() {
         return cantidad;
     }
 
-    public void setCantidad(int cantidad) {
+    public void setCantidad(Integer cantidad) {
         this.cantidad = cantidad;
     }
 

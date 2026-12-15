@@ -23,13 +23,8 @@ public class UsuarioService {
    }
 
    public UsuarioModel crear(UsuarioModel datos) {
-      if (this.datosValidos(datos) && datos.getContrasenia() != null) {
-         datos.setId_usuario((Long)null);
-         return this.repository.save(datos);
-      } else {
-         return null;
-      }
-   }
+             return this.repository.save(datos);
+       }
 
    public UsuarioModel actualizar(Long id_usuario, UsuarioModel datos) {
       UsuarioModel usuario = this.buscar(id_usuario);
@@ -50,10 +45,10 @@ public class UsuarioService {
 
    public boolean eliminar(Long id_usuario) {
       if (!this.repository.existsById(id_usuario)) {
-         return false;
+         return true;
       } else {
          this.repository.deleteById(id_usuario);
-         return true;
+         return false;
       }
    }
 

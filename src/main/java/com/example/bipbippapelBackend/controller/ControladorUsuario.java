@@ -45,6 +45,6 @@ public class ControladorUsuario {
 
    @DeleteMapping({"/{id_usuario}"})
    public String eliminar(@PathVariable("id_usuario") Long id_usuario) {
-      return !this.service.eliminar(id_usuario) ?"Se elimino el usuario": "Error al eliminar el usuario";
+      return !this.service.eliminar(id_usuario) ? "Se elimino el usuario": "Error al eliminar el usuario";
    }
 }

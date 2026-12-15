@@ -30,9 +30,9 @@ public class DetallePedidosController {
     }
 
     //GET: Obtenemos por ID
-    @GetMapping("/{id}")
-    public DetallePedidosModel findById(@PathVariable Long idDetallePedido){
-        return service.findById(idDetallePedido);
+    @GetMapping("/{id_detalle_pedido}")
+    public DetallePedidosModel findById(@PathVariable Long id_detalle_pedido){
+        return service.findById(id_detalle_pedido);
     }
 
     //POST: Crear un nuevo producto
@@ -41,22 +41,23 @@ public class DetallePedidosController {
 • En objetos anidados: Si colocas @Valid sobre un atributo que es otro objeto, también valida las reglas de esa clase interna.
 • Si falla la validación: Se lanza una excepción (como MethodArgumentNotValidException) o se registran los errores (por ejemplo, en un BindingResult) en lugar de aceptar datos inválidos.*/
     @PostMapping //annotation for mapping HTTP POST requests onto specific handler methods.
-    public  DetallePedidosModel create(@Valid @RequestBody DetallePedidosModel pm ){
+    public  DetallePedidosModel create(@RequestBody DetallePedidosModel pm ){
         return service.save(pm);
         //@RequestBody  lee el cuerpo de una petición HTTP (normalmente en JSON o XML) y lo convierte
         //automáticamente en un objeto Java (como un DTO o modelo) para usarlo en un controlador.
     }
 
     //PUT: Actualizar un producto existente
-    public DetallePedidosModel update(@PathVariable Long idDetallePedido, @RequestBody DetallePedidosModel pm){
-        return service.update(idDetallePedido,pm);
+    @PutMapping("/{id_detalle_pedido}")
+    public DetallePedidosModel update(@PathVariable Long id_detalle_pedido, @RequestBody DetallePedidosModel pm){
+        return service.update(id_detalle_pedido,pm);
     }
 
     //DELETE: Borrar productos
-    @DeleteMapping("/{id}")
-    public String delete (@PathVariable Long idPedido){
-        boolean borrado = service.delete(idPedido);
-        return borrado ? "Pedido con id: "+idPedido+" se eliminó con éxito" : "No se encontró el pedido on id: " + idPedido;
+    @DeleteMapping("/{id_detalle_pedido}")
+    public String delete (@PathVariable Long id_detalle_pedido){
+        boolean borrado = service.delete(id_detalle_pedido);
+        return borrado ? "Pedido con id: "+id_detalle_pedido+" se eliminó con éxito" : "No se encontró el pedido on id: " + id_detalle_pedido;
     }
 
 }

@@ -54,7 +54,7 @@ public class PedidosService {
         p.setTotal(actualizado.getTotal());
 
         //nuevo: actualiza usuario asociado
-        p.setIdUsuario(actualizado.getIdUsuario());
+        p.setUsuario(actualizado.getUsuario());
 
         return repository.save(p);
     }

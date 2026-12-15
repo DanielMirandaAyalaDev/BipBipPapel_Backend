@@ -23,7 +23,7 @@ public class ProductosModel {
     @Column(nullable = false,precision = 12, scale = 2)
     private BigDecimal precio;
     @Column(nullable = false)
-    private int stock;
+    private Integer stock;
     @Column(nullable = false,length = 150)
     private String imagen;
     @Column(nullable = false,length = 100)
@@ -42,7 +42,7 @@ public class ProductosModel {
     }
 
     //Constructor de clase productos
-    public ProductosModel(Long id_producto, CategoriaModel categoria, String nombreProducto, String descripcion_producto, BigDecimal precio, int stock, String imagen, String texto_personalizado, String diseno_personalizado, String color_personalizado, BigDecimal costo_personalizacion) {
+    public ProductosModel(Long id_producto, CategoriaModel categoria, String nombreProducto, String descripcion_producto, BigDecimal precio, Integer stock, String imagen, String texto_personalizado, String diseno_personalizado, String color_personalizado, BigDecimal costo_personalizacion) {
         this.id_producto = id_producto;
         this.categoria = categoria;
         this.nombreProducto = nombreProducto;
@@ -98,11 +98,11 @@ public class ProductosModel {
         this.precio = precio;
     }
 
-    public int getStock() {
+    public Integer getStock() {
         return stock;
     }
 
-    public void setStock(int stock) {
+    public void setStock(Integer stock) {
         this.stock = stock;
     }
 

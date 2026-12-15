@@ -11,11 +11,11 @@ public class PedidosModel {
 
     @Id //Llave primaria
     @GeneratedValue(strategy = GenerationType.IDENTITY) //auto incremento
-    private Long idPedido;
+    private Long id_pedido;
 
     @ManyToOne
-    @JoinColumn(name="id_isuario", nullable=false)
-    private UsuarioModel idUsuario;
+    @JoinColumn(name="id_usuario", nullable=false)
+    private UsuarioModel usuario;
 
     @Column(nullable = false, length = 45,name="metodo_pago")
     private String metodoPago;
@@ -42,9 +42,9 @@ public class PedidosModel {
 
     //Constructor
 
-    public PedidosModel(Long idPedido, UsuarioModel idUsuario, String metodoPago, String direccion, BigDecimal total, LocalDate fechaPedido) {
-        this.idPedido = idPedido;
-        this.idUsuario = idUsuario;
+    public PedidosModel(Long id_pedido, UsuarioModel usuario, String metodoPago, String direccion, BigDecimal total, LocalDate fechaPedido) {
+        this.id_pedido = id_pedido;
+        this.usuario = usuario;
         this.metodoPago = metodoPago;
         this.direccion = direccion;
         this.total = total;
@@ -54,20 +54,20 @@ public class PedidosModel {
     //Getters - Setters
 
 
-    public Long getIdPedido() {
-        return idPedido;
+    public Long getId_pedido() {
+        return id_pedido;
     }
 
-    public void setIdPedido(Long idPedido) {
-        this.idPedido = idPedido;
+    public void setId_pedido(Long id_pedido) {
+        this.id_pedido = id_pedido;
     }
 
-    public UsuarioModel getIdUsuario() {
-        return idUsuario;
+    public UsuarioModel getUsuario() {
+        return usuario;
     }
 
-    public void setIdUsuario(UsuarioModel idUsuario) {
-        this.idUsuario = idUsuario;
+    public void setUsuario(UsuarioModel usuario) {
+        this.usuario = usuario;
     }
 
     public String getMetodoPago() {
