@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController //Indica que esta clase funcionará como un controlador REST: recibe y entiende peticiones
-@RequestMapping("/api/v1/findAllOrders") //Peticiones de tipo http: establece rutas (endpoints)
+@RequestMapping("/bipbippapel/v1/findAllOrders") //Peticiones de tipo http: establece rutas (endpoints)
 
 public class PedidosController {
 

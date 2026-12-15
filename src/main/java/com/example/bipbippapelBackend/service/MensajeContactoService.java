@@ -22,8 +22,8 @@ public class MensajeContactoService {
    }
 
    public MensajeContactoModel buscar(Long id_mensaje) {
-      Optional<MensajeContactoModel> mensaje = this.repository.findById(id_mensaje);
-      return mensaje.isEmpty() ? null : mensaje.get();
+      return this.repository.findById(id_mensaje).orElse(null);
+
    }
 
    public MensajeContactoModel crear(MensajeContactoModel datos) {
@@ -31,7 +31,9 @@ public class MensajeContactoService {
       if (usuario == null) {
          return null;
       } else {
-         datos.setId_mensaje((Long)null);
+         datos.setMensaje(datos.getMensaje());
+         datos.setAsunto(datos.getAsunto());
+         datos.setFecha_mensaje(datos.getFecha_mensaje());
          datos.setUsuario(usuario);
          return this.repository.save(datos);
       }

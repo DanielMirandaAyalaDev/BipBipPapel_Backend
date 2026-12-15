@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity //Clase persistir mientras JPA la administre
-@Table(name = "detallePedido")
+@Table(name = "detalle_pedido")
 public class DetallePedidosModel {
     //Atributos
     @Id //Clave primaria
@@ -13,19 +13,18 @@ public class DetallePedidosModel {
     private Long idDetallePedido;
 
     @ManyToOne
-    @JoinColumn(name="idProducto", nullable=false)
+    @JoinColumn(name="id_producto", nullable=false)
     private ProductosModel idProducto;
 
     @ManyToOne
-    @JoinColumn(name="idPedido", nullable=false)
+    @JoinColumn(name="id_pedido", nullable=false)
     private PedidosModel idPedido;
 
     @Column (nullable = false,name="cantidad")
     private int cantidad;
 
     @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal precio_unitario;
-    //precision son dígitos totales, scale la cantidad de dígitos a la derecha del punto
+      //precision son dígitos totales, scale la cantidad de dígitos a la derecha del punto
     private BigDecimal precioUnitario;
 
     //Constructor vacío que JPA requiere

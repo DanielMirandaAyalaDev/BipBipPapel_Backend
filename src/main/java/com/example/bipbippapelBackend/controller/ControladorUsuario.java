@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping({"/api/v1/usuarios"})
+@RequestMapping({"/bipbippapel/v1/usuarios"})
 public class ControladorUsuario {
    private final UsuarioService service;
 
@@ -24,34 +24,27 @@ public class ControladorUsuario {
    }
 
    @GetMapping
-   public ResponseEntity<List<UsuarioModel>> listar() {
-      return ResponseEntity.ok(this.service.listar());
+   public List<UsuarioModel> listar() {
+      return service.listar();
    }
 
    @GetMapping({"/{id_usuario}"})
-   public ResponseEntity<UsuarioModel> buscar(@PathVariable("id_usuario") Long id_usuario) {
-      UsuarioModel resultado = this.service.buscar(id_usuario);
-      return resultado == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(resultado);
+   public UsuarioModel buscar(@PathVariable("id_usuario") Long id_usuario) {
+      return  service.buscar(id_usuario);
    }
 
    @PostMapping
-   public ResponseEntity<UsuarioModel> crear(@RequestBody UsuarioModel datos) {
-      UsuarioModel resultado = this.service.crear(datos);
-      return resultado == null ? ResponseEntity.badRequest().build() : ResponseEntity.status(HttpStatus.CREATED).body(resultado);
+   public UsuarioModel crear(@RequestBody UsuarioModel datos) {
+      return   service.crear(datos);
    }
 
    @PutMapping({"/{id_usuario}"})
-   public ResponseEntity<UsuarioModel> actualizar(@PathVariable("id_usuario") Long id_usuario, @RequestBody UsuarioModel datos) {
-      UsuarioModel resultado = this.service.actualizar(id_usuario, datos);
-      if (resultado == null) {
-         return this.service.buscar(id_usuario) == null ? ResponseEntity.notFound().build() : ResponseEntity.badRequest().build();
-      } else {
-         return ResponseEntity.ok(resultado);
-      }
+   public UsuarioModel actualizar(@PathVariable("id_usuario") Long id_usuario, @RequestBody UsuarioModel datos) {
+      return service.actualizar(id_usuario, datos);
    }
 
    @DeleteMapping({"/{id_usuario}"})
-   public ResponseEntity<Void> eliminar(@PathVariable("id_usuario") Long id_usuario) {
-      return !this.service.eliminar(id_usuario) ? ResponseEntity.notFound().build() : ResponseEntity.ok().build();
+   public String eliminar(@PathVariable("id_usuario") Long id_usuario) {
+      return !this.service.eliminar(id_usuario) ?"Se elimino el usuario": "Error al eliminar el usuario";
    }
 }

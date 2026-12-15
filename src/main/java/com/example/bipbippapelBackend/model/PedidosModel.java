@@ -14,10 +14,10 @@ public class PedidosModel {
     private Long idPedido;
 
     @ManyToOne
-    @JoinColumn(name="idUsuario", nullable=false)
+    @JoinColumn(name="id_isuario", nullable=false)
     private UsuarioModel idUsuario;
 
-    @Column(nullable = false, length = 45,name="metodoPago")
+    @Column(nullable = false, length = 45,name="metodo_pago")
     private String metodoPago;
 
     @Column(nullable = false, length = 150,name="direccion")
@@ -26,7 +26,7 @@ public class PedidosModel {
     @Column(nullable = false, precision = 12, scale = 2,name="total")
     private BigDecimal total;
 
-    @Column(name = "fechaPedido", nullable = false, updatable = false)
+    @Column(name = "fecha_pedido", nullable = false, updatable = false)
     private LocalDate fechaPedido;
 
     @PrePersist  //runs a method right before a new entity is saved to the database for the first time.

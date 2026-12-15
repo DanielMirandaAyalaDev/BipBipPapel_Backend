@@ -13,16 +13,16 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController //Indica que esta clase funcionará como un controlador REST: recibe y entiende peticiones
-@RequestMapping("/api/v1/findAllOrderDetails") //Peticiones de tipo http: establece rutas (endpoints)
+@RequestMapping("/bipbippapel/v1/findAllOrderDetails") //Peticiones de tipo http: establece rutas (endpoints)
 public class DetallePedidosController {
 
     private final DetallePedidosService service;
     //Inyección de dependencias
     @Autowired //Sirve para trabajar con un ÚNICO constructor
-
     public DetallePedidosController(DetallePedidosService service) {
         this.service = service;
     }
+
     @GetMapping //Asocian un metodo de tipo GET
     //Get para convertir cada entidad de la lista en un dto
     public List<DetallePedidosModel> findAll(){

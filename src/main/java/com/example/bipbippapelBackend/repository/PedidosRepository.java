@@ -7,5 +7,5 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface PedidosRepository extends JpaRepository<PedidosModel, Long> {
-    List<PedidosModel> findByLocalDate(LocalDate fechaPedido);
+    List<PedidosModel> findByFechaPedido(LocalDate fechaPedido);
 }

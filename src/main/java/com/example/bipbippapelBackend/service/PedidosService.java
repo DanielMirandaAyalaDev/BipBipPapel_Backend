@@ -22,13 +22,12 @@ public class PedidosService {
     //final impide reasignar variables, sobrescribir métodos o heredar clase
 
     //CONSTRUCTOR:
-
+    @Autowired //la anotación que permite inyectar unas dependencias con otras dentro de Spring .
     public PedidosService(PedidosRepository repository, UsuarioRepository usuarioRepository) {
         this.repository = repository;
         this.usuarioRepository = usuarioRepository;
     }
 
-    @Autowired //la anotación que permite inyectar unas dependencias con otras dentro de Spring .
 
 
 
@@ -71,7 +70,7 @@ public class PedidosService {
 
     public List<PedidosModel> search (LocalDate fechaPedido){
 
-        return repository.findByLocalDate(fechaPedido);
+        return repository.findByFechaPedido(fechaPedido);
     }
 
 }

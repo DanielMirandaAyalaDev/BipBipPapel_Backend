@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping({"/api/v1/mensajes-contacto"})
+@RequestMapping({"/bipbippapel/v1/mensajes-contacto"})
 public class ControladorMensajeContacto {
 
     private final MensajeContactoService service;
@@ -26,35 +26,30 @@ public class ControladorMensajeContacto {
     }
 
     @GetMapping
-    public ResponseEntity<List<MensajeContactoModel>> listar() {
-        return ResponseEntity.ok(this.service.listar());
+    public  List<MensajeContactoModel> listar() {
+        return service.listar();
     }
 
     @GetMapping({"/{id_mensaje}"})
-    public ResponseEntity<MensajeContactoModel> buscar(@PathVariable("id_mensaje") Long id_mensaje) {
-        MensajeContactoModel resultado = this.service.buscar(id_mensaje);
-        return resultado == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(resultado);
+    public MensajeContactoModel buscar(@PathVariable("id_mensaje") Long id_mensaje) {
+        return  service.buscar(id_mensaje);
+
     }
 
     @PostMapping
-    public ResponseEntity<MensajeContactoModel> crear(@RequestBody MensajeContactoModel datos) {
-        MensajeContactoModel resultado = this.service.crear(datos);
-        return resultado == null ? ResponseEntity.badRequest().build() : ResponseEntity.status(HttpStatus.CREATED).body(resultado);
+    public MensajeContactoModel crear(@RequestBody MensajeContactoModel datos) {
+        return service.crear(datos);
+
     }
 
     @PutMapping({"/{id_mensaje}"})
-    public ResponseEntity<MensajeContactoModel> actualizar(@PathVariable("id_mensaje") Long id_mensaje, @RequestBody MensajeContactoModel datos) {
-        MensajeContactoModel resultado = this.service.actualizar(id_mensaje, datos);
-
-        if (resultado == null) {
-            return this.service.buscar(id_mensaje) == null ? ResponseEntity.notFound().build() : ResponseEntity.badRequest().build();
-        } else {
-            return ResponseEntity.ok(resultado);
-        }
+    public MensajeContactoModel actualizar(@PathVariable("id_mensaje") Long id_mensaje, @RequestBody MensajeContactoModel datos) {
+        MensajeContactoModel resultado = service.actualizar(id_mensaje, datos);
+            return service.buscar(id_mensaje) == null ? resultado : null;
     }
 
     @DeleteMapping({"/{id_mensaje}"})
-    public ResponseEntity<Void> eliminar(@PathVariable("id_mensaje") Long id_mensaje) {
-        return !this.service.eliminar(id_mensaje) ? ResponseEntity.notFound().build() : ResponseEntity.ok().build();
+    public String eliminar(@PathVariable("id_mensaje") Long id_mensaje) {
+        return service.eliminar(id_mensaje) ? "Mensaje al contacto correcto" :"hubo un error al enviar el mensaje";
     }
 }

@@ -18,13 +18,16 @@ public class DetallePedidosService {
     private final ProductosRepository productosRepository;
     private final PedidosRepository pedidosRepository;
 
-    //CONSTRUCTOR:
-    @Autowired //la anotación que permite inyectar unas dependencias con otras dentro de Spring .
+
     public DetallePedidosService(DetallePedidosRepository repository, ProductosRepository productosRepository, PedidosRepository pedidosRepository) {
         this.repository = repository;
         this.productosRepository = productosRepository;
         this.pedidosRepository = pedidosRepository;
     }
+
+    //CONSTRUCTOR:
+    @Autowired //la anotación que permite inyectar unas dependencias con otras dentro de Spring .
+
     //Delegamos TODAS las operaciones del Repository
     public List<DetallePedidosModel> findAll(){
         return this.repository.findAll();

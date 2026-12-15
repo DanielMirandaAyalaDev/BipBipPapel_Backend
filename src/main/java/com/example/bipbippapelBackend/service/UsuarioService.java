@@ -19,8 +19,7 @@ public class UsuarioService {
    }
 
    public UsuarioModel buscar(Long id_usuario) {
-      Optional<UsuarioModel> usuario = this.repository.findById(id_usuario);
-      return usuario.isEmpty() ? null : usuario.get();
+      return this.repository.findById(id_usuario).orElse(null);
    }
 
    public UsuarioModel crear(UsuarioModel datos) {
