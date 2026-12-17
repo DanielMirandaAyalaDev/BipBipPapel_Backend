@@ -18,7 +18,7 @@ public class ProductosModel {
 
     @Column(nullable = false,length = 50)
     private String nombreProducto;
-    @Column(nullable = false,length = 100)
+    @Column(nullable = true,length = 100)
     private String descripcion_producto;
     @Column(nullable = false,precision = 12, scale = 2)
     private BigDecimal precio;
@@ -26,13 +26,13 @@ public class ProductosModel {
     private Integer stock;
     @Column(nullable = false,length = 150)
     private String imagen;
-    @Column(nullable = false,length = 100)
+    @Column(nullable = true,length = 100)
     private String texto_personalizado;
-    @Column(nullable = false,length = 150)
+    @Column(nullable = true,length = 150)
     private String diseno_personalizado;
-    @Column(nullable = false,length = 50)
+    @Column(nullable = true,length = 50)
     private String color_personalizado;
-    @Column(nullable = false,precision = 12,scale=2)
+    @Column(nullable = true,precision = 12,scale=2)
     private BigDecimal costo_personalizacion;
 
 
