@@ -25,7 +25,7 @@ public class UsuarioModel {
     @Column(name = "correo_usuario")
     private String correo_usuario;
 
-    //@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false, name = "contrasenia")
     private String contrasenia;
 
